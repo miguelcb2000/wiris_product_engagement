@@ -1,0 +1,140 @@
+paths:
+  raw_data: data/raw/events.csv
+  processed_data: data/processed/
+  curated_data: data/curated/
+  figures: notebooks/figures/
+
+schema:
+  columns:
+    id:
+      dtype: string
+      description: "Unique identifier of the event"
+      tests:
+        - not_null
+        - uuid_format
+        - uniqueness
+
+    creation_date:
+      dtype: date
+      description: "Event creation date (YYYY-MM-DD)"
+      tests:
+        - not_null
+
+    creation_datetime:
+      dtype: datetime
+      description: "Event creation timestamp (YYYY-MM-DD HH:MM:SS.sss)"
+      tests:
+        - not_null
+
+    sender_id:
+      dtype: string
+      description: "Unique identifier of the user generating the event"
+      tests:
+        - not_null
+        - uuid_format
+
+    type:
+      dtype: string
+      description: "Type of action performed"
+      allowed_values:
+        - CREATED_WORK_SESSION
+        - INSERTED_FORMULA
+      tests:
+        - not_null
+        - allowed_values_check
+
+    license_status:
+      dtype: string
+      description: "License status at time of event"
+      allowed_values:
+        - trial
+        - active
+      tests:
+        - not_null
+        - allowed_values_check
+
+    os:
+      dtype: string
+      description: "Operating system used during event"
+      allowed_values:
+        - windows
+        - macos
+        - linux
+        - android
+        - ios
+        - unknown
+      tests:
+        - allowed_values_check
+
+    trial_start_date:
+      dtype: date
+      description: "Date when user's trial started"
+
+    activation_date:
+      dtype: date
+      description: "Date when license became active"
+
+    date_purchased:
+      dtype: date
+      description: "Date when license was purchased"
+
+    business_area:
+      dtype: string
+      description: "Business area classification (e.g., NAM, EMEA)"
+      allowed_values:
+        - NAM
+        - EMEA
+        - APAC
+        - LatAm
+        - Other
+      tests:
+        - not_empty_string
+        - allowed_values_check
+
+    industry_group:
+      dtype: string
+      description: "High-level industry grouping"
+      tests:
+        - not_empty_string
+
+    industry:
+      dtype: string
+      description: "Specific industry classification"
+      tests:
+        - not_empty_string
+
+    account_id:
+      dtype: string
+      description: "Account identifier linked to sender"
+      tests:
+        - not_empty_string
+
+    country:
+      dtype: string
+      description: "ISO 3166-1 alpha-2 country code"
+      tests:
+        - country_code_format
+
+    title:
+      dtype: string
+      description: "Professional title of the user"
+      tests:
+        - not_empty_string
+
+    email_optout:
+      dtype: boolean
+      description: "Whether user opted out of marketing emails"
+
+    favorite:
+      dtype: boolean
+      description: "Whether the product was marked as favorite"
+
+    academic:
+      dtype: boolean
+      description: "Whether user belongs to academic segment"
+
+    contact_community_opps:
+      dtype: float
+      description: "Number of community contact opportunities"
+      tests:
+        - non_negative

@@ -1,0 +1,9 @@
+fastparquet
+logging
+matplotlib
+numpy
+pandas
+pycountry
+pyyaml
+seaborn
+uuid

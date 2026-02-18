@@ -1,0 +1,47 @@
+2026-02-18 14:16:38,217 INFO Loaded configuration from YAML.
+2026-02-18 14:16:38,217 INFO Starting data ingestion...
+2026-02-18 14:16:42,920 INFO Raw data loaded: 1875607 rows, 20 columns.
+2026-02-18 14:16:42,921 INFO Validating raw data...
+2026-02-18 14:16:45,093 WARNING Duplicated values in id: 128686
+2026-02-18 14:16:49,643 INFO Completed raw data validations.
+2026-02-18 14:16:49,643 INFO Cleaning raw data...
+2026-02-18 14:16:54,020 INFO Removed 28096 fully duplicated rows
+2026-02-18 14:16:58,537 INFO Resolved 50734 duplicate IDs using latest lifecycle dates
+2026-02-18 14:16:58,605 INFO Removed timezone from creation_date
+2026-02-18 14:16:58,608 INFO Removed timezone from trial_start_date
+2026-02-18 14:16:58,611 INFO Removed timezone from activation_date
+2026-02-18 14:16:58,612 INFO Removed timezone from date_purchased
+2026-02-18 14:16:58,913 INFO Uppercased categorical column 'country'
+2026-02-18 14:16:59,233 INFO Uppercased categorical column 'type'
+2026-02-18 14:16:59,559 INFO Uppercased categorical column 'license_status'
+2026-02-18 14:16:59,897 INFO Uppercased categorical column 'os'
+2026-02-18 14:17:00,207 INFO Uppercased categorical column 'business_area'
+2026-02-18 14:17:00,522 INFO Uppercased categorical column 'industry_group'
+2026-02-18 14:17:00,840 INFO Uppercased categorical column 'industry'
+2026-02-18 14:17:01,071 INFO Uppercased categorical column 'title'
+2026-02-18 14:17:01,145 INFO Mapped 157500 countries to business areas
+2026-02-18 14:17:01,223 INFO Filled 464516 missing values in country with 'UNKNOWN'
+2026-02-18 14:17:01,378 INFO Filled 212737 missing values in business_area with 'UNKNOWN'
+2026-02-18 14:17:01,449 INFO Filled 212737 missing values in industry_group with 'UNKNOWN'
+2026-02-18 14:17:01,522 INFO Filled 312511 missing values in industry with 'UNKNOWN'
+2026-02-18 14:17:01,574 INFO Filled 1576951 missing values in title with 'UNKNOWN'
+2026-02-18 14:17:01,580 INFO Filled 212737 missing boolean values in email_optout with False
+2026-02-18 14:17:01,589 INFO Filled 212737 missing boolean values in favorite with False
+2026-02-18 14:17:01,596 INFO Filled 212737 missing boolean values in academic with False
+2026-02-18 14:17:01,604 INFO Filled 214716 missing numeric values in contact_community_opps with 0
+2026-02-18 14:17:01,604 INFO Completed raw data cleaning.
+2026-02-18 14:17:01,604 INFO Saving clean data...
+2026-02-18 14:17:04,067 INFO Clean data saved: 1796777 rows, 20 columns.
+2026-02-18 14:17:04,067 INFO Building analytics outputs...
+2026-02-18 14:17:04,068 INFO Starting analytics pipeline...
+2026-02-18 14:17:16,836 INFO Consolidated 174 low-frequency values in 'country' into 'Other'
+2026-02-18 14:18:37,522 INFO Consolidated 1492 low-frequency values in 'title' into 'Other'
+2026-02-18 14:18:37,984 INFO Computed MAU and Yearly Average MAU.
+2026-02-18 14:18:38,673 INFO Computed monthly events per active user.
+2026-02-18 14:18:39,074 INFO Computed engagement concentration curve.
+2026-02-18 14:18:40,145 INFO Computed license-based engagement metrics.
+2026-02-18 14:18:40,898 INFO Computed retention depth metrics.
+2026-02-18 14:18:48,727 INFO Computed segment-level metrics for: country.
+2026-02-18 14:18:49,253 INFO Mapped countries to business areas.
+2026-02-18 14:18:49,253 INFO Analytics pipeline completed.
+2026-02-18 14:18:49,332 INFO Analytics outputs saved successfully.
